@@ -38,8 +38,12 @@ flapi-dev-mcp init
 Then register it with your agent (step 4, below).
 
 The flow is the same on macOS and Linux. `init` detects the OS and finds the
-right paths (`/Library/Application Support/FilmLight/...` on macOS, `/usr/fl/...`
-on Linux, plus `/vol/.support/scripts` when present).
+right paths:
+
+- **macOS:** builds in `/Applications/Baselight` and `/Applications/Daylight`,
+  Python environments and script folders in `/Library/Application Support/FilmLight/`.
+- **Linux:** all of those in `/usr/fl/`.
+- **Both:** `/vol/.support/scripts` when present.
 
 **FilmLight developers** working from a dev build: run `flapi-dev-mcp init --dev`
 and give it your build's `.app` (or checkout) when asked. Start that build's
